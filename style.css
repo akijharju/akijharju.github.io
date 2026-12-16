@@ -7,7 +7,7 @@
   --line: light-dark(#d9d9e0, #30324a);
   --tint: light-dark(#eeeef3, #171929);
   --link: light-dark(#1d2bd8, #a3acff);
-  --hero: #1d2bd8;
+  --hero: #1b2a8c;
   --accent: #ff8a70;
 }
 
@@ -28,21 +28,29 @@ h3 { font-size: 23px; }
 section { padding-block: clamp(48px, 7vw, 88px); }
 
 /* Hero */
-.hero { background: var(--hero); color: #fff; overflow: hidden; }
+.hero { background: var(--hero); color: #fff; }
 .hero a { color: #fff; }
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 12px; }
 nav span { display: flex; gap: 24px; }
 nav a { text-decoration: none; padding-block: 8px; }
 nav a:hover { text-decoration: underline; }
 .name { font-weight: 700; }
-.intro { padding-block: clamp(32px, 6vw, 72px) 24px; }
-h1 { font-size: clamp(36px, 6vw, 64px); max-width: 15ch; }
+.intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 40px 64px;
+  padding-block: clamp(32px, 6vw, 80px) clamp(48px, 7vw, 96px);
+}
+h1 { font-size: clamp(36px, 5vw, 56px); max-width: 12ch; }
 .intro p { max-width: 62ch; margin-block: 20px; }
+.intro .actions { margin-bottom: 0; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .hero .button { background: #fff; color: var(--hero); padding: 10px 20px; border-radius: 6px; font-weight: 600; text-decoration: none; }
 .hero .button:hover { background: #e4e6ff; }
-#dots { display: block; width: 100%; height: clamp(170px, 25vw, 300px); fill: #fff; }
-#dots .top { fill: var(--accent); }
+#dots { display: block; width: 100%; height: auto; fill: #fff; }
+#dots .loose { opacity: .55; }
+#dots .accent { fill: var(--accent); }
 
 /* Projects */
 article {
@@ -77,7 +85,8 @@ footer p { margin: 0; }
 footer a { color: #fff; }
 
 @media (max-width: 700px) {
-  article, .skills div, .about { grid-template-columns: 1fr; }
+  .intro, article, .skills div, .about { grid-template-columns: 1fr; }
+  #dots { max-width: 420px; }
   .about { row-gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
