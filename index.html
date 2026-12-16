@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aki Harju – data and AI engineering</title>
+  <meta name="description" content="Portfolio of Aki Harju, a data and AI engineering student at KAMK in the Tampere region, Finland.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="#top">Aki Harju</a>
+      <span>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </span>
+    </nav>
+    <div class="wrap intro" id="top">
+      <h1>I turn messy data into something useful.</h1>
+      <p>Data and AI engineering student at Kajaani University of Applied Sciences, with 10+ years of professional experience in education. Looking for an internship or junior role in data engineering or data/AI in the Tampere region.</p>
+      <p class="actions">
+        <a class="button" href="#projects">See my projects</a>
+        <a href="https://github.com/akijharju">GitHub profile</a>
+      </p>
+    </div>
+    <!-- Decorative: hero.js draws scattered points that settle into a bar chart. -->
+    <svg id="dots" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+  </header>
+
+  <main>
+    <section class="wrap" id="projects">
+      <h2>Projects</h2>
+
+      <article>
+        <div>
+          <h3>Train Punctuality Monitor</h3>
+          <p class="tech">Python, DuckDB, dbt, Evidence, Docker, uv</p>
+        </div>
+        <div>
+          <p>A data platform that analyses the punctuality of trains departing from Tampere, using open data from the Digitraffic API. Python ingestors load raw JSON into DuckDB, dbt builds tested and documented layers, and Evidence dashboards show delays and reliability trends by route.</p>
+          <ol class="flow" aria-label="Data flow">
+            <li>API</li><li>Bronze</li><li>Silver</li><li>Gold</li><li>Dashboard</li>
+          </ol>
+          <a href="https://github.com/akijharju/data-alustat">View the train monitor code</a>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>Manhole Cover Detection</h3>
+          <p class="tech">Python, YOLO11, RT-DETR, DuckDB, dbt, FiftyOne</p>
+          <p class="tech">Team project</p>
+        </div>
+        <div>
+          <p>Computer vision for recognising manhole covers and assessing their maintenance needs from about 10,000 images. I focused on image annotation, the data pipeline and data model, and training and evaluating the YOLO11 and RT-DETR models.</p>
+          <dl class="figures">
+            <div><dt>mAP50-95</dt><dd>0.74</dd></div>
+            <div><dt>Precision</dt><dd>0.93</dd></div>
+            <div><dt>Recall</dt><dd>0.96</dd></div>
+          </dl>
+          <a href="https://github.com/akijharju/kaivonkannet">View the detection code</a>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>JobTrack</h3>
+          <p class="tech">React, Node.js, Express, MariaDB, Docker Compose, Nginx</p>
+        </div>
+        <div>
+          <p>A full-stack app for tracking job applications, built on my own from start to finish. Users save job postings, follow application status and import postings from JSON with a preview step. It has JWT authentication, user-specific data, integration tests and a containerised setup.</p>
+          <a href="https://github.com/akijharju/JobTrack">View the JobTrack code</a>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>Power BI Reporting</h3>
+          <p class="tech">Power BI, DAX, Power Query</p>
+        </div>
+        <div>
+          <p>Coursework covering a sales report, DAX measures with time intelligence and calculation groups, and a dataflow with scheduled refresh built on Euribor interest rate data.</p>
+          <a href="https://github.com/akijharju/powerbi">View the Power BI files</a>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>UWB Shopping Cart Analytics</h3>
+          <p class="tech">Python, DuckDB, SQL, Scrum</p>
+          <p class="tech">Team project, code not public</p>
+        </div>
+        <div>
+          <p>Analysis of over 30 million rows of indoor positioning data from shopping carts. I helped build the cleaning and filtering rules, moved the data from MariaDB to DuckDB for faster analysis, and acted as Product Owner in one sprint.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="tint" id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div><dt>Data engineering</dt><dd>Python (Pandas, NumPy), SQL, DuckDB, PostgreSQL, MariaDB, dbt, Bronze/Silver/Gold modelling</dd></div>
+          <div><dt>Machine learning</dt><dd>scikit-learn, neural networks, object detection with YOLO and RT-DETR</dd></div>
+          <div><dt>Web development</dt><dd>React, Node.js, Express, REST APIs, JWT authentication</dd></div>
+          <div><dt>Infrastructure</dt><dd>Docker, Docker Compose, Nginx, Git, CI/CD, Linux, Proxmox, Terraform, CSC HPC (Slurm)</dd></div>
+          <div><dt>Visualisation</dt><dd>Power BI (DAX), Evidence, Streamlit, NiceGUI</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about">
+      <h2>About</h2>
+      <div>
+        <p>After more than ten years in education, I'm moving into data engineering and applied AI. I care about clear documentation and solutions that other people can actually maintain.</p>
+        <p>Outside coursework, I'm building a HomeLab data platform on my own server with Home Assistant data, PostgreSQL, dbt and local language models.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Aki Harju, Tampere region, Finland</p>
+      <a href="https://github.com/akijharju">github.com/akijharju</a>
+    </div>
+  </footer>
+  <script src="hero.js"></script>
+</body>
+</html>
