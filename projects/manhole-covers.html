@@ -66,7 +66,24 @@
           <div><dt>Precision</dt><dd>0.93</dd></div>
           <div><dt>Recall</dt><dd>0.96</dd></div>
         </dl>
-        <p>These figures are for the best detection model. Precision is the share of detections that were correct, and recall is the share of covers that were found. mAP50-95 also measures how accurately the boxes are placed.</p>
+        <p>These figures are for the best detection model, YOLO11m, on a test set of 143 images with 228 covers. Precision is the share of detections that were correct, and recall is the share of covers that were found. mAP50-95 also measures how accurately the boxes are placed.</p>
+      </section>
+
+      <section>
+        <h2>Where the model gets it wrong</h2>
+        <p>In the final test, the model recognised 219 of the 228 covers correctly. It missed 6 and took 3 grated covers for closed ones. It also marked 12 spots where there was no cover.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Model's answer</th><th scope="col">Closed cover</th><th scope="col">Grated cover</th><th scope="col">No cover</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Closed</th><td class="hit">157</td><td>3</td><td>10</td></tr>
+              <tr><th scope="row">Grated</th><td>0</td><td class="hit">62</td><td>2</td></tr>
+              <tr><th scope="row">Nothing found</th><td>5</td><td>1</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>

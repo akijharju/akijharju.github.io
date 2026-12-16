@@ -20,7 +20,10 @@
     <div class="wrap project-intro">
       <h1>JobTrack</h1>
       <p>A full-stack web app for keeping track of job applications, built on my own from database to user interface.</p>
-      <p class="actions"><a class="button" href="https://github.com/akijharju/JobTrack">View the code on GitHub</a></p>
+      <p class="actions">
+        <a class="button" href="https://akijharju.github.io/JobTrack/">Try the demo</a>
+        <a href="https://github.com/akijharju/JobTrack">View the code on GitHub</a>
+      </p>
     </div>
   </header>
 
@@ -35,6 +38,14 @@
       <section>
         <h2>The problem</h2>
         <p>During a job search, postings, deadlines and application statuses easily end up scattered across bookmarks and notes. JobTrack keeps them in one list that can be filtered by status and sorted by priority.</p>
+      </section>
+
+      <section>
+        <h2>What it looks like</h2>
+        <figure>
+          <img src="../images/jobtrack-list.png" width="1200" height="814" alt="JobTrack's job list: five job postings with their status, priority, skill match, deadline and buttons for opening, editing and deleting.">
+          <figcaption>The demo has the same interface with made-up jobs. It runs entirely in the browser, without the backend or database. The interface is in Finnish.</figcaption>
+        </figure>
       </section>
 
       <section>
@@ -92,7 +103,7 @@ const existingUrls = await findExistingUrls(
 
       <section>
         <h2>Limits and next steps</h2>
-        <p>JobTrack currently runs locally. A public version would first need HTTPS and a limit on login attempts. I would also add end-to-end browser tests and password reset by email.</p>
+        <p>The full application currently runs locally. A public version would first need HTTPS and a limit on login attempts. I would also add end-to-end browser tests and password reset by email.</p>
       </section>
 
       <p class="pager">
