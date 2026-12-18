@@ -49,6 +49,14 @@
       </section>
 
       <section>
+        <h2>Architecture</h2>
+        <figure>
+          <img src="../images/manhole-architecture.png" width="2370" height="1233" alt="Architecture diagram in Finnish. Training stage: photos are annotated in LabelMe, split into training, validation and test sets, and used to train a YOLO model for cover type and a classifier for condition, with FiftyOne for error analysis. Both stages write to DuckDB with dbt. Inference stage: YOLO finds covers, each cover is cropped and classified, and the results are shown in a NiceGUI dashboard.">
+          <figcaption>The architecture from our final demo, in Finnish. Top: the training stage, from annotated photos to accepted models. Bottom: the inference stage, from new photos to the dashboard. DuckDB and dbt in the middle store every step, so each result can be traced back to its photo. In the final version, the condition classifier is EfficientNet.</figcaption>
+        </figure>
+      </section>
+
+      <section>
         <h2>How it works</h2>
         <ol class="steps">
           <li><h3>Annotate</h3><p>Covers are marked in LabelMe using a shared guide, so that everyone labels the same way.</p></li>
@@ -67,6 +75,10 @@
           <div><dt>Recall</dt><dd>0.96</dd></div>
         </dl>
         <p>These figures are for the best detection model, YOLO11m, on a test set of 143 images with 228 covers. Precision is the share of detections that were correct, and recall is the share of covers that were found. mAP50-95 also measures how accurately the boxes are placed.</p>
+        <figure>
+          <img src="../images/manhole-dashboard.png" width="1892" height="1100" loading="lazy" alt="NiceGUI dashboard comparing five training runs. A table lists each run's model, epochs, mAP50, mAP50-95, precision, recall and training settings. YOLO11m reaches the highest mAP50-95 at 0.71. Below, a line chart shows precision rising to about 0.95 for every run within the first 20 to 40 epochs.">
+          <figcaption>The NiceGUI dashboard we built to compare the best YOLO11 and RT-DETR training runs. The figures here are from validation during training, so they differ from the final test results above.</figcaption>
+        </figure>
       </section>
 
       <section>

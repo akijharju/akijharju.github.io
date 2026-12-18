@@ -31,7 +31,7 @@ section { padding-block: clamp(48px, 7vw, 88px); }
 .hero { background: var(--hero); color: #fff; }
 .hero a { color: #fff; }
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 12px; }
-nav span { display: flex; gap: 24px; }
+nav span { display: flex; flex-wrap: wrap; gap: 0 24px; }
 nav a { text-decoration: none; padding-block: 8px; }
 nav a:hover { text-decoration: underline; }
 .name { font-weight: 700; }
@@ -60,7 +60,8 @@ article {
   padding-block: 32px;
   border-top: 1px solid var(--line);
 }
-h2 + article { margin-top: 32px; }
+h2 + article, .note + article { margin-top: 32px; }
+.note { color: var(--muted); margin: 8px 0 0; }
 article p { margin: 0 0 16px; }
 article .tech { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
 .flow { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 16px; font-size: 15px; }

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aki Harju – data ja tekoäly</title>
+  <meta name="description" content="Aki Harjun portfolio. Data- ja tekoälyinsinööriopiskelija Kajaanin ammattikorkeakoulusta, Tampereen seudulta.">
+  <link rel="alternate" hreflang="en" href="https://akijharju.github.io/">
+  <link rel="alternate" hreflang="fi" href="https://akijharju.github.io/fi/">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="wrap" aria-label="Päävalikko">
+      <a class="name" href="#top">Aki Harju</a>
+      <span>
+        <a href="#projects">Projektit</a>
+        <a href="#skills">Osaaminen</a>
+        <a href="#about">Minusta</a>
+        <a href="../index.html" lang="en" hreflang="en">In English</a>
+      </span>
+    </nav>
+    <div class="wrap intro" id="top">
+      <div>
+        <h1>Sotkuisesta datasta käyttökelpoista.</h1>
+        <p>Opiskelen data- ja tekoälyinsinööriksi Kajaanin ammattikorkeakoulussa, ja minulla on yli 10 vuoden työkokemus opetusalalta. Etsin harjoittelupaikkaa tai junior-tehtävää data- tai tekoälyinsinöörinä Tampereen seudulla.</p>
+        <p class="actions">
+          <a class="button" href="#projects">Katso projektit</a>
+          <a href="https://github.com/akijharju">GitHub-profiili</a>
+        </p>
+      </div>
+      <!-- Decorative: hero.js draws scattered points that become a bar chart. -->
+      <svg id="dots" viewBox="0 0 520 300" aria-hidden="true"></svg>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" id="projects">
+      <h2>Projektit</h2>
+      <p class="note">Projektien tarkemmat esittelyt ovat englanniksi.</p>
+
+      <article>
+        <div>
+          <h3><a href="../projects/train-punctuality.html">Junien täsmällisyysseuranta</a></h3>
+          <p class="tech">Python, DuckDB, dbt, Evidence, Docker, uv</p>
+        </div>
+        <div>
+          <p>Data-alusta, joka analysoi Tampereelta lähtevien junien täsmällisyyttä Digitrafficin avoimen datan avulla. Python-skriptit lataavat raa'an JSON-datan DuckDB:hen, dbt rakentaa testatut ja dokumentoidut datakerrokset, ja Evidence-dashboardit näyttävät viiveet ja luotettavuuden reiteittäin.</p>
+          <ol class="flow" aria-label="Datan kulku">
+            <li>API</li><li>Bronze</li><li>Silver</li><li>Gold</li><li>Dashboard</li>
+          </ol>
+          <p class="links">
+            <a href="../projects/train-punctuality.html">Lue lisää (englanniksi)</a>
+            <a href="https://github.com/akijharju/data-alustat">Koodi GitHubissa</a>
+          </p>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3><a href="../projects/manhole-covers.html">Kaivonkansien tunnistus</a></h3>
+          <p class="tech">Python, YOLO11, RT-DETR, DuckDB, dbt, FiftyOne</p>
+          <p class="tech">Ryhmäprojekti</p>
+        </div>
+        <div>
+          <p>Konenäköä kaivonkansien tunnistamiseen ja kunnossapitotarpeen arviointiin noin 10 000 kuvan aineistosta. Oma osuuteni painottui kuvien annotointiin, dataputkeen ja tietomalliin sekä YOLO11- ja RT-DETR-mallien koulutukseen ja arviointiin.</p>
+          <dl class="figures">
+            <div><dt>mAP50-95</dt><dd>0,74</dd></div>
+            <div><dt>Precision</dt><dd>0,93</dd></div>
+            <div><dt>Recall</dt><dd>0,96</dd></div>
+          </dl>
+          <p class="links">
+            <a href="../projects/manhole-covers.html">Lue lisää (englanniksi)</a>
+            <a href="https://github.com/akijharju/kaivonkannet">Koodi GitHubissa</a>
+          </p>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3><a href="../projects/jobtrack.html">JobTrack</a></h3>
+          <p class="tech">React, Node.js, Express, MariaDB, Docker Compose, Nginx</p>
+        </div>
+        <div>
+          <p>Full stack -sovellus työhakemusten seurantaan, jonka tein yksin alusta loppuun. Käyttäjä voi tallentaa työpaikkailmoituksia, seurata hakemusten tilaa ja tuoda ilmoituksia JSON-tiedostosta esikatselun kautta. Sovelluksessa on JWT-kirjautuminen, käyttäjäkohtaiset tiedot, integraatiotestit ja kontitettu ympäristö.</p>
+          <p class="links">
+            <a href="../projects/jobtrack.html">Lue lisää (englanniksi)</a>
+            <a href="https://akijharju.github.io/JobTrack/">Kokeile demoa</a>
+            <a href="https://github.com/akijharju/JobTrack">Koodi GitHubissa</a>
+          </p>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3><a href="../projects/power-bi.html">Power BI -raportointi</a></h3>
+          <p class="tech">Power BI, DAX, Power Query</p>
+        </div>
+        <div>
+          <p>Kurssityö, jossa tein myyntiraportin, DAX-mittareita aikasidonnaisine laskentoineen ja calculation groupeineen sekä ajastetusti päivittyvän dataflown Euribor-korkodatasta.</p>
+          <p class="links">
+            <a href="../projects/power-bi.html">Lue lisää (englanniksi)</a>
+            <a href="https://github.com/akijharju/powerbi">Tiedostot GitHubissa</a>
+          </p>
+        </div>
+      </article>
+
+      <article>
+        <div>
+          <h3>UWB-ostoskärrydatan analyysi</h3>
+          <p class="tech">Python, DuckDB, SQL, Scrum</p>
+          <p class="tech">Ryhmäprojekti, koodi ei ole julkinen</p>
+        </div>
+        <div>
+          <p>Yli 30 miljoonan rivin sisätilapaikannusdatan analyysi ostoskärryistä. Osallistuin puhdistus- ja suodatussääntöjen rakentamiseen, siirsin datan MariaDB:stä DuckDB:hen nopeampaa analyysia varten ja toimin yhden sprintin Product Ownerina.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="tint" id="skills">
+      <div class="wrap">
+        <h2>Osaaminen</h2>
+        <dl class="skills">
+          <div><dt>Data engineering</dt><dd>Python (Pandas, NumPy), SQL, DuckDB, PostgreSQL, MariaDB, dbt, Bronze/Silver/Gold-mallinnus</dd></div>
+          <div><dt>Koneoppiminen</dt><dd>scikit-learn, neuroverkot, kohteentunnistus YOLO- ja RT-DETR-malleilla</dd></div>
+          <div><dt>Web-kehitys</dt><dd>React, Node.js, Express, REST-rajapinnat, JWT-autentikointi</dd></div>
+          <div><dt>Infrastruktuuri</dt><dd>Docker, Docker Compose, Nginx, Git, CI/CD, Linux, Proxmox, Terraform, CSC HPC (Slurm)</dd></div>
+          <div><dt>Visualisointi</dt><dd>Power BI (DAX), Evidence, Streamlit, NiceGUI</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about">
+      <h2>Minusta</h2>
+      <div>
+        <p>Yli kymmenen opetusalalla tehdyn vuoden jälkeen suuntaan data engineeringiin ja soveltavaan tekoälyyn. Pidän tärkeänä selkeää dokumentaatiota ja ratkaisuja, joita muutkin pystyvät oikeasti ylläpitämään.</p>
+        <p>Opintojen ohella rakennan omalle palvelimelleni HomeLab-data-alustaa, jossa käytän Home Assistantin dataa, PostgreSQL:ää, dbt:tä ja paikallisia kielimalleja.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Aki Harju, Tampereen seutu</p>
+      <a href="https://github.com/akijharju">github.com/akijharju</a>
+    </div>
+  </footer>
+  <script src="../hero.js"></script>
+</body>
+</html>
