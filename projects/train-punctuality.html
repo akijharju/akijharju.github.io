@@ -39,6 +39,15 @@
       </section>
 
       <section>
+        <h2>Which train should I take?</h2>
+        <p>The route tool answers a traveller's question. Choose two stations and a period, and it shows when trains leave late, which departures are the most reliable and which ones to avoid.</p>
+        <figure>
+          <img src="../images/train-route-tool.png" width="800" height="833" alt="Route tool for Tampere to Helsinki: key figures, a bar chart of average delay by departure hour, and two rankings of the most reliable and the most delayed trains.">
+          <figcaption>From Tampere to Helsinki, 16 November to 15 December 2026: 1,236 trains left Tampere 1.6 minutes late on average, and 7% left more than 5 minutes late. Top: average delay by departure hour. Below: the most reliable trains (left) and the ones to avoid (right). Some trains ran only a few times, so their averages are less certain. The dashboard is in Finnish. Source: Fintraffic / <a href="https://www.digitraffic.fi/en/railway-traffic/">digitraffic.fi</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I calculated the figures from the data.</figcaption>
+        </figure>
+      </section>
+
+      <section>
         <h2>Architecture</h2>
         <figure>
           <img src="../images/train-architecture.png" width="1597" height="530" alt="Data flows from two APIs through JSON staging into a DuckDB warehouse with Bronze, Silver and Gold layers, and on to Evidence dashboards and dbt docs.">
@@ -55,14 +64,6 @@
           <li><h3>Gold</h3><p>Ready-made metrics for the dashboards, such as trains over 5 and over 15 minutes late.</p></li>
           <li><h3>Dashboard</h3><p>Evidence shows punctuality, average delay and 90th percentile delay by route and period.</p></li>
         </ol>
-      </section>
-
-      <section>
-        <h2>The dashboard</h2>
-        <figure>
-          <img src="../images/train-dashboard.png" width="776" height="660" alt="Dashboard for Tampere–Helsinki with key figures and four charts: daily punctuality, average delay, delay by arrival hour and punctuality by train type.">
-          <figcaption>Trains between Tampere and Helsinki, 16 November to 15 December 2026. Of 2,492 trains, 85% arrived no more than 5 minutes late, and the average delay was 3.3 minutes. The dashboard is in Finnish. Source: Fintraffic / <a href="https://www.digitraffic.fi/en/railway-traffic/">digitraffic.fi</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I calculated the figures from the data.</figcaption>
-        </figure>
       </section>
 
       <section>
