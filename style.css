@@ -114,6 +114,7 @@ article .links { margin-bottom: 0; }
 }
 .project .steps li { background: var(--tint); border-radius: 6px; padding: 18px; margin: 0; }
 .steps h3 { font-size: 18px; }
+.project section > h3 { font-size: 18px; margin: 28px 0 12px; }
 .steps p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
 figure { margin: 20px 0 16px; }
 figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 68ch; }
@@ -123,7 +124,7 @@ code { font: .92em ui-monospace, "Cascadia Code", "Ubuntu Mono", Menlo, monospac
 .steps code { white-space: nowrap; }
 pre { margin: 0; padding: 20px; background: var(--tint); border-radius: 6px; overflow-x: auto; line-height: 1.5; }
 pre code { font-size: 15px; overflow-wrap: normal; }
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; margin: 0 0 20px; }
 table { border-collapse: collapse; width: 100%; max-width: 68ch; }
 th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); }
 th:first-child { text-align: left; }

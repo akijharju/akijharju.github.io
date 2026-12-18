@@ -20,7 +20,10 @@
     <div class="wrap project-intro">
       <h1>Train Punctuality Monitor</h1>
       <p>A data platform that shows how well trains linked to Tampere keep to their timetable, from raw API data to a dashboard.</p>
-      <p class="actions"><a class="button" href="https://github.com/akijharju/data-alustat">View the code on GitHub</a></p>
+      <p class="actions">
+        <a class="button" href="https://akijharju.github.io/data-alustat/">Try the live demo</a>
+        <a href="https://github.com/akijharju/data-alustat">View the code on GitHub</a>
+      </p>
     </div>
   </header>
 
@@ -97,6 +100,7 @@ FROM raw_stops</code></pre>
           <li>One script runs the whole pipeline: fetch, transform, test, document and start the dashboards.</li>
           <li>Cancelled trains are left out, so the figures describe trains that ran.</li>
           <li>The monitoring view covers five main routes from Tampere: Helsinki, Seinäjoki, Jyväskylä, Turku and Oulu.</li>
+          <li>The live demo is rebuilt every morning by GitHub Actions: it fetches the last 30 days, runs and tests the dbt models, and publishes the dashboards as a static site. The dashboards are in Finnish.</li>
         </ul>
       </section>
 

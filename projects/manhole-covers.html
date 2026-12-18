@@ -69,12 +69,22 @@
 
       <section>
         <h2>Results</h2>
+        <h3>Finding covers: YOLO11m</h3>
         <dl class="figures">
-          <div><dt>mAP50-95</dt><dd>0.74</dd></div>
-          <div><dt>Precision</dt><dd>0.93</dd></div>
-          <div><dt>Recall</dt><dd>0.96</dd></div>
+          <div><dt>mAP50-95</dt><dd>0.75</dd></div>
+          <div><dt>Precision</dt><dd>0.97</dd></div>
+          <div><dt>Recall</dt><dd>0.94</dd></div>
         </dl>
-        <p>These figures are for the best detection model, YOLO11m, on a test set of 143 images with 228 covers. Precision is the share of detections that were correct, and recall is the share of covers that were found. mAP50-95 also measures how accurately the boxes are placed.</p>
+        <p>On a test set of 143 images with 228 covers. Precision is the share of detections that were correct, recall the share of covers that were found, and mAP50-95 also measures how accurately the boxes are placed. RT-DETR-L came close, but made 49 false detections to YOLO11m's 15.</p>
+
+        <h3>Assessing condition: EfficientNet-B0</h3>
+        <dl class="figures">
+          <div><dt>Accuracy</dt><dd>93%</dd></div>
+          <div><dt>Recall</dt><dd>0.86</dd></div>
+          <div><dt>Precision</dt><dd>0.88</dd></div>
+        </dl>
+        <p>On the 228 test covers, cropped. Recall and precision are for covers that need maintenance: the model found 53 of the 62.</p>
+
         <figure>
           <img src="../images/manhole-dashboard.png" width="1892" height="1100" loading="lazy" alt="NiceGUI dashboard comparing five training runs. A table lists each run's model, epochs, mAP50, mAP50-95, precision, recall and training settings. YOLO11m reaches the highest mAP50-95 at 0.71. Below, a line chart shows precision rising to about 0.95 for every run within the first 20 to 40 epochs.">
           <figcaption>The NiceGUI dashboard we built to compare the best YOLO11 and RT-DETR training runs. The figures here are from validation during training, so they differ from the final test results above.</figcaption>
@@ -82,8 +92,8 @@
       </section>
 
       <section>
-        <h2>Where the model gets it wrong</h2>
-        <p>In the final test, the model recognised 219 of the 228 covers correctly. It missed 6 and took 3 grated covers for closed ones. It also marked 12 spots where there was no cover.</p>
+        <h2>Errors and what improved them</h2>
+        <p>In the final test, the detector recognised 219 of the 228 covers correctly. It missed 6, took 3 grated covers for closed ones and marked 12 spots where there was no cover.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -96,6 +106,11 @@
             </tbody>
           </table>
         </div>
+        <p>Most remaining errors are covers hidden by leaves, sand or shadow, or cut off at the edge of the photo. What helped most:</p>
+        <ul>
+          <li>Tightening the annotation guide, fixing earlier labels and adding 200 images, for 1,000 images and over 1,400 boxes. This mattered more than the choice of model.</li>
+          <li>Training at 1024 pixels instead of 640, so that small and distant covers are found.</li>
+        </ul>
       </section>
 
       <section>
@@ -111,7 +126,8 @@
 
       <section>
         <h2>Limits</h2>
-        <p>The original images can't be published because of usage restrictions, so there is no public demo. The repository contains the code, the dbt models and the documentation.</p>
+        <p>The original images can't be published because of usage restrictions, so there is no public demo. The repository contains the code and the dbt models.</p>
+        <p>To protect the people who took the photos, we removed their usernames from the file names. The database stores only file paths, never the images themselves.</p>
       </section>
 
       <p class="pager">
