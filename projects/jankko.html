@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jankko Microservices – Aki Harju</title>
+  <meta name="description" content="RAG-based document search with a local language model in a five-service microservice portal, built by a five-person Scrum team.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="../index.html">Aki Harju</a>
+      <span>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#about">About</a>
+      </span>
+    </nav>
+    <div class="wrap project-intro">
+      <h1>Jankko Microservices</h1>
+      <p>A microservice portal with RAG-based document search. A local language model checks which source passages support a piece of text, and it never writes text or invents citations.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap project">
+      <dl class="facts">
+          <div><dt>Type</dt><dd>Student team project, five-person Scrum team</dd></div>
+          <div><dt>Code</dt><dd>Not public</dd></div>
+          <div><dt>Tools</dt><dd>Python, FastAPI, PostgreSQL, bge-m3, ChromaDB, Ollama, PyMuPDF, React, TypeScript, Docker Compose, nginx, GitLab CI, pytest</dd></div>
+      </dl>
+
+      <section>
+        <h2>The problem</h2>
+        <p>Organisations keep contracts, manuals and work instructions as PDF files, and finding what they actually say takes time. A general chatbot can answer questions about them, but its answers and citations cannot always be checked.</p>
+        <p>Our team built a portal with two applications: time tracking, and a document library with semantic search and notes. My work focused on the document side.</p>
+      </section>
+
+      <section>
+        <h2>My part</h2>
+        <ul>
+          <li>The Library service: storing PDF files and extracting their text page by page</li>
+          <li>The Search service: chunking with page numbers, bge-m3 embeddings, a ChromaDB vector store and semantic search with page-level results</li>
+          <li>The Justify feature, in which a local language model evaluates whether source passages support the user's text</li>
+          <li>Unit and integration tests, and the measurements of search and Justify accuracy</li>
+          <li>Security updates and the project's documentation site</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><h3>Extract</h3><p>The Library service extracts the text of each PDF page by page in a background task.</p></li>
+          <li><h3>Index</h3><p>The Search service splits the text into chunks that keep their page numbers and stores bge-m3 embeddings in ChromaDB.</p></li>
+          <li><h3>Find</h3><p>A question in plain language returns the closest passages from the user's own documents, each with a link to its page.</p></li>
+          <li><h3>Justify</h3><p>The user's text is split into claims. For each claim, search retrieves candidate passages and the language model marks the claim as supported, contradicted or not found.</p></li>
+        </ol>
+        <p>The portal has five FastAPI services, each with its own PostgreSQL schema, behind a single nginx gateway, and a React user interface. The services talk to each other only through REST APIs described with OpenAPI.</p>
+      </section>
+
+      <section>
+        <h2>What it looks like</h2>
+        <figure>
+          <img src="../images/jankko-perustele.png" width="1600" height="791" alt="The Justify view in Finnish. Four claims about concrete work and a contract have been evaluated. Two are supported by a quality manual and a contract, each with the page and the quoted passage, one is contradicted by the quality manual and one has no support in the sources.">
+          <figcaption>The Justify view with test documents written by our team. Each claim shows its status and the source passages with page links. The interface is in Finnish.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Design decisions</h2>
+        <ul>
+          <li><strong>The language model does not write text or citations.</strong> It only evaluates retrieved passages. Every citation is built from the library's metadata, and every quote can be checked on its PDF page. A wrong citation is worse than a missing one.</li>
+          <li><strong>The model runs locally with Ollama.</strong> The passages come from the user's own documents, so they should not be sent to a cloud API. The default model was chosen to fit an 8 GB graphics card together with the embedding model.</li>
+          <li><strong>Search works without the language model.</strong> Find needs only the embeddings, so the core feature keeps working even if the model is unavailable. In CI, the model is replaced with a mock.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Testing and results</h2>
+        <p>I measured search and Justify with small test datasets that our team wrote, plus a set of questions about a public Finnish document. The CI pipeline requires 70% test coverage.</p>
+        <dl class="figures">
+          <div><dt>Right page in the top 5 (15 questions)</dt><dd>15/15</dd></div>
+          <div><dt>Justify correct (10 claims)</dt><dd>10/10</dd></div>
+          <div><dt>Fabricated citations (8 checked)</dt><dd>0</dd></div>
+        </dl>
+        <p>The datasets are small, so these results show that the pipeline works as designed rather than how it performs at scale. On the harder questions about the public document, the right page was in the top 5 for 12 of 12 questions and first for 9 of 12.</p>
+      </section>
+
+      <section>
+        <h2>Limits and next steps</h2>
+        <p>The next step would be a larger test set with real documents and questions from users. Hybrid search, combining keywords with embeddings, was planned as a fallback but was not needed with the current test data.</p>
+      </section>
+
+      <p class="pager">
+        <a href="../index.html#projects">All projects</a>
+        <a href="jobtrack.html">Next: JobTrack</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Aki Harju, Tampere region, Finland</p>
+      <a href="https://github.com/akijharju">github.com/akijharju</a>
+    </div>
+  </footer>
+</body>
+</html>
